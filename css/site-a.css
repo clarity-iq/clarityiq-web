@@ -150,3 +150,43 @@ body.ciq-a{margin:0}
   .ciq-a .foot-base p{margin:0!important}
   .ciq-a .foot-copy,.ciq-a .foot-updated{opacity:.8}
   @media (max-width:900px){.ciq-a .site-footer .foot-grid{grid-template-columns:1fr;gap:28px}.ciq-a .site-footer{padding:48px 0 32px}}
+
+
+/* Guide funnel CTAs (seo-guide-ctas-v1): in-page signup, sticky mobile bar, end feedback */
+.ciq-a .seo-cta-inline{background:var(--blush);border-radius:28px;padding:28px 28px 22px;margin:36px 0 28px;border:0;box-shadow:none}
+.ciq-a .seo-cta-inline h2{margin:0 0 8px;font-size:28px;line-height:1.15}
+.ciq-a .seo-cta-inline > p{margin:0 0 16px;color:var(--ink-2)}
+.ciq-a .seo-cta-alt{margin:14px 0 0!important;font-size:16px}
+.ciq-a .seo-cta-alt a{font-weight:600;color:var(--forest)}
+.ciq-a .seo-cta-privacy{margin:10px 0 0;font-size:14px;color:var(--ink-3)}
+.ciq-a .guides-form{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.ciq-a .gf-field{display:flex;flex-direction:column;gap:6px;flex:1;min-width:160px}
+.ciq-a .gf-field label{font-size:15px;font-weight:600;color:var(--forest)}
+.ciq-a .gf-field input{font:inherit;font-size:17px;padding:14px 16px;min-height:44px;border-radius:14px;border:0;background:#fff;box-shadow:inset 0 0 0 1px rgba(31,61,44,.12);color:var(--ink);width:100%}
+.ciq-a .gf-field input:focus-visible{outline:3px solid var(--terra);outline-offset:1px}
+.ciq-a .guides-form .btn-primary{padding:16px 26px;font-size:17px;min-height:44px}
+.ciq-a .exit-form-note{margin:12px 0 0;font-size:15px;min-height:1em;color:var(--ink-2)}
+.ciq-a .exit-form-note.success{color:var(--forest);font-weight:600}
+.ciq-a .exit-form-note.error{color:#9b2c1c;font-weight:600}
+.ciq-a .cta.seo-cta-end .cta-session{margin:8px 0 28px}
+.ciq-a .cta.seo-cta-end h3{margin:0 0 8px;font-size:24px}
+.ciq-a .cta.seo-cta-end .cta-buttons{margin-top:22px}
+.ciq-a .seo-feedback{margin-top:28px;padding-top:22px;border-top:1px solid rgba(31,61,44,.1)}
+.ciq-a .seo-feedback-prompt p{margin:0 0 12px;font-weight:600;color:var(--forest)}
+.ciq-a .seo-feedback-actions{display:flex;flex-wrap:wrap;gap:10px}
+.ciq-a .seo-feedback-actions button{min-height:44px;min-width:44px;padding:10px 18px;border-radius:999px;border:0;background:#fff;color:var(--forest);font:inherit;font-weight:600;font-size:16px;cursor:pointer;box-shadow:0 6px 20px rgba(31,61,44,.1)}
+.ciq-a .seo-feedback-thanks{margin:0;color:var(--ink-2)}
+.ciq-a .seo-sticky{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(247,242,233,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 -8px 28px rgba(31,61,44,.12)}
+.ciq-a .seo-sticky[hidden]{display:none}
+.ciq-a .seo-sticky .btn{flex:1;padding:12px 14px;font-size:15px;min-height:44px;text-align:center}
+.ciq-a.has-seo-sticky{padding-bottom:92px}
+@media (min-width:901px){
+  .ciq-a .seo-sticky{display:none!important}
+  .ciq-a.has-seo-sticky{padding-bottom:0}
+}
+@media (max-width:900px){
+  .ciq-a .seo-cta-inline{padding:22px 20px 16px;margin:28px 0 22px}
+  .ciq-a .seo-cta-inline h2{font-size:26px}
+  .ciq-a .guides-form .btn-primary{width:100%}
+  .ciq-a .cta.seo-cta-end h2{font-size:28px}
+}
