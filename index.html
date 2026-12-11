@@ -848,7 +848,11 @@ function ciqApplyPrice(data) {
   const free = data.free === true;
   CIQ_FREE = free;
   document.documentElement.classList.toggle('ciq-free', free);
+  // launch-price-49 (Dec 11): in free mode keep the fixed struck-through "$49"
+  // written in the HTML instead of the Worker's base price ($249). Paid mode
+  // still uses the Worker's values, unchanged.
   document.querySelectorAll('.live-base').forEach(el => {
+    if (free) return;
     const tier = el.getAttribute('data-tier');
     const base = disp[tier + '_base'] || (data.base && data.base[tier] != null ? ciqFmt(data.base[tier]) : null);
     if (base) el.textContent = base;
