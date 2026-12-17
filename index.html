@@ -309,6 +309,40 @@
   .foot-base p{margin:0!important}
   .foot-copy,.foot-updated{opacity:.8}
   @media (max-width:900px){.site-footer .foot-grid{grid-template-columns:1fr;gap:28px}.site-footer{padding:48px 0 32px}}
+
+  /* session-preview-v1 BEGIN: self-contained preview block (screens + voice sample). Placement not final. */
+  .hero-copy{min-width:0}
+  .sp{min-width:0;max-width:100%;margin-top:22px;background:var(--surface);border:1px solid var(--rule);border-radius:22px;padding:18px 16px 16px;box-shadow:0 8px 24px rgba(31,61,44,.06);text-align:left}
+  .sp-title{font-family:var(--serif);font-weight:500;font-size:24px;line-height:1.2;color:var(--forest);margin:0 0 4px}
+  .sp-sub{font-size:16px;line-height:1.45;color:var(--ink-2);margin:0 0 14px}
+  .sp-screens{min-width:0;max-width:none;list-style:none;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:thin}
+  .sp-screens li{flex:0 0 168px;scroll-snap-align:start}
+  .sp-screens figure{margin:0}
+  .sp-screens img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--rule);background:var(--cream);box-shadow:0 6px 16px rgba(31,61,44,.10)}
+  .sp-screens figcaption{margin-top:8px;font-size:15px;font-weight:600;color:var(--forest);text-align:center}
+  .sp-hint{font-size:14px;color:var(--ink-3);margin:2px 0 0}
+  .sp-voice{margin-top:14px;padding-top:14px;border-top:1px solid var(--rule)}
+  .sp-play{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 18px 10px 10px;border:0;border-radius:999px;background:var(--forest);color:#fff;font-family:var(--sans);font-size:18px;font-weight:600;cursor:pointer;text-align:left;box-shadow:0 10px 24px rgba(31,61,44,.22);line-height:1.25}
+  .sp-play:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+  .sp-play-ic{flex:0 0 46px;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--forest);display:inline-flex;align-items:center;justify-content:center}
+  .sp-play-ic svg{width:22px;height:22px}
+  .sp-play .sp-ic-pause{display:none}
+  .sp-play[aria-pressed="true"] .sp-ic-play{display:none}
+  .sp-play[aria-pressed="true"] .sp-ic-pause{display:block}
+  .sp-play-txt{flex:1;text-wrap:balance}
+  .sp-time{font-size:15px;font-weight:500;opacity:.85;white-space:nowrap}
+  .sp-status{font-size:15px;color:var(--terra);margin:8px 0 0}
+  .sp-caption{margin:12px 0 0;font-size:17px;line-height:1.5;color:var(--ink)}
+  .sp-caption b{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);margin-bottom:4px}
+  .sp-expect{margin:12px 0 0;font-size:15px;line-height:1.45;color:var(--ink-2)}
+  @media (min-width:901px){
+    .sp{padding:22px 22px 18px}
+    .sp-screens{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;overflow:visible;margin:0;padding:2px}
+    .sp-screens li{flex:none}
+    .sp-hint{display:none}
+    .sp-play{width:auto;min-width:340px}
+  }
+  /* session-preview-v1 END */
 </style>
 
 <!-- Structured data (SEO/AEO). Mirrors what is visible on the page: FAQ text matches
@@ -408,6 +442,31 @@
       <p class="hero-line">Before you see your surgeon, after, or as a second look: talk through every lens option at your own pace.</p>
       <a href="#offer" class="btn btn-primary" data-checkout-tier="session"><span data-hide-when-free>Begin your IOL ClarityIQ session<span class="price-sep" hidden> &mdash; <span class="live-price" data-tier="session"></span></span></span><span data-show-when-free>Get your free launch pass</span><svg class="ic ic-arrow" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
       <p class="free-line" data-show-when-free><s class="free-anchor live-base" data-tier="session">$49</s> <strong class="free-pass">Free during launch</strong> &middot; Earn your pass by answering a 2-minute survey.</p>
+
+      <!-- session-preview-v1 BEGIN: self-contained session preview (placement not final) -->
+      <section class="sp" id="session-preview" aria-labelledby="sp-title">
+        <h2 class="sp-title" id="sp-title">See and hear a session</h2>
+        <p class="sp-sub">Real screens from a ClarityIQ session, in order, and a short sample of the voice.</p>
+        <ol class="sp-screens" aria-label="Session screens in order">
+        <li><figure><picture><source srcset="/images/session-preview/screen-1-intro@1x.webp 1x, /images/session-preview/screen-1-intro@2x.webp 2x" type="image/webp"><img src="/images/session-preview/screen-1-intro@1x.jpg" srcset="/images/session-preview/screen-1-intro@1x.jpg 1x, /images/session-preview/screen-1-intro@2x.jpg 2x" width="360" height="779" alt="Intro screen of the ClarityIQ session, step 1 of 6" loading="lazy" decoding="async"></picture><figcaption>1 &middot; Intro</figcaption></figure></li>
+        <li><figure><picture><source srcset="/images/session-preview/screen-2-basics@1x.webp 1x, /images/session-preview/screen-2-basics@2x.webp 2x" type="image/webp"><img src="/images/session-preview/screen-2-basics@1x.jpg" srcset="/images/session-preview/screen-2-basics@1x.jpg 1x, /images/session-preview/screen-2-basics@2x.jpg 2x" width="360" height="779" alt="Basics screen, step 2 of 6, with a labeled diagram of the eye" loading="lazy" decoding="async"></picture><figcaption>2 &middot; The basics</figcaption></figure></li>
+        <li><figure><picture><source srcset="/images/session-preview/screen-3-lens-options@1x.webp 1x, /images/session-preview/screen-3-lens-options@2x.webp 2x" type="image/webp"><img src="/images/session-preview/screen-3-lens-options@1x.jpg" srcset="/images/session-preview/screen-3-lens-options@1x.jpg 1x, /images/session-preview/screen-3-lens-options@2x.jpg 2x" width="360" height="779" alt="Lens options screen, step 4 of 6, showing three lens categories side by side" loading="lazy" decoding="async"></picture><figcaption>3 &middot; Lens options</figcaption></figure></li>
+        <li><figure><picture><source srcset="/images/session-preview/screen-4-summary@1x.webp 1x, /images/session-preview/screen-4-summary@2x.webp 2x" type="image/webp"><img src="/images/session-preview/screen-4-summary@1x.jpg" srcset="/images/session-preview/screen-4-summary@1x.jpg 1x, /images/session-preview/screen-4-summary@2x.jpg 2x" width="360" height="779" alt="Top of a sample session summary with a sample vision goal" loading="lazy" decoding="async"></picture><figcaption>4 &middot; Your summary</figcaption></figure></li>
+        </ol>
+        <p class="sp-hint" aria-hidden="true">Swipe to see all 4 screens &rarr;</p>
+        <div class="sp-voice">
+          <button type="button" class="sp-play" id="sp-play" aria-pressed="false" aria-controls="sp-audio">
+            <span class="sp-play-ic" aria-hidden="true"><svg class="sp-ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><svg class="sp-ic-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></span>
+            <span class="sp-play-txt" id="sp-play-label">Play a sample of the voice</span>
+            <span class="sp-time" id="sp-time"></span>
+          </button>
+          <audio id="sp-audio" preload="none" src="/audio/session-preview-voice-v1.mp3"></audio>
+          <p class="sp-status" id="sp-status" role="status" hidden></p>
+          <p class="sp-caption"><b>What the voice says</b>&ldquo;Hi, I'm ClarityIQ, here to help you understand your lens options before cataract surgery. We'll talk about your vision and daily life, and go through the lens options and their trade-offs, at your pace. Ask me anything. At the end, you'll get a summary to take to your surgeon.&rdquo;</p>
+          <p class="sp-expect">A session is a private voice conversation that aims for about 30 minutes, and you choose when to move on. At the end you get a summary to bring to your surgeon.</p>
+        </div>
+      </section>
+      <!-- session-preview-v1 END -->
     </div>
     <figure class="hero-photo"><picture><source srcset="/images/home/home-hero-sofa.webp" type="image/webp"><img src="/images/home/home-hero-sofa.jpg" width="1000" height="1500" alt="A woman using a laptop on a sofa at home" decoding="async" fetchpriority="high"></picture>
       <figcaption class="glass"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 19v3" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><rect x="9" y="2" width="6" height="13" rx="3" /></svg><span>Talk it through at home, on your own time.</span></figcaption></figure>
@@ -1136,5 +1195,31 @@ document.addEventListener('keydown', function (e) {
      from the in-conversation telemetry on app.clarityiq.ai. -->
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ce9fb7e2cbb04cedb4ca2fd92e56cb09"}'></script>
 
+<script>
+// session-preview-v1: play/pause the voice sample. No autoplay; audio loads only on tap (preload="none").
+(function () {
+  var btn = document.getElementById('sp-play'), audio = document.getElementById('sp-audio');
+  if (!btn || !audio) return;
+  var label = document.getElementById('sp-play-label'), time = document.getElementById('sp-time'), status = document.getElementById('sp-status');
+  var played = false;
+  function fmt(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function setState(playing) { btn.setAttribute('aria-pressed', playing ? 'true' : 'false'); label.textContent = playing ? 'Pause the voice sample' : (played ? 'Play the voice sample again' : 'Play a sample of the voice'); }
+  audio.addEventListener('loadedmetadata', function () { if (isFinite(audio.duration)) time.textContent = fmt(audio.duration); });
+  audio.addEventListener('ended', function () { setState(false); });
+  audio.addEventListener('pause', function () { if (!audio.ended) setState(false); });
+  audio.addEventListener('error', function () { status.hidden = false; status.textContent = 'The sound could not load. You can read what the voice says below.'; setState(false); });
+  btn.addEventListener('click', function () {
+    try {
+      if (audio.paused || audio.ended) {
+        if (audio.ended) audio.currentTime = 0;
+        var p = audio.play();
+        if (p && p.catch) p.catch(function () { status.hidden = false; status.textContent = 'The sound could not play. You can read what the voice says below.'; setState(false); });
+        played = true; setState(true);
+        try { if (typeof ciqEvent === 'function' && ciqOnce('ciq_cta:preview_play')) ciqEvent('cta_click', { cta: 'preview_play' }); } catch (e) {}
+      } else { audio.pause(); setState(false); }
+    } catch (e) {}
+  });
+})();
+</script>
 </body>
 </html>
