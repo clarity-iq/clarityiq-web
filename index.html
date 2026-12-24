@@ -178,9 +178,6 @@
   .sum-row b{display:block;font-weight:600}
   .sum-row span{color:var(--ink-2)}
   .sum-row .ic{width:20px;height:20px;margin-top:2px;color:var(--terra)}
-  .starter{margin-top:40px;padding:36px 40px;border-radius:28px;background:#fff;display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-  .starter h3{font-size:28px;color:var(--forest)}
-  .starter p{color:var(--ink-2);max-width:640px}
   /* founder */
   .founder{background:var(--cream)}
   .founder-grid{display:grid;grid-template-columns:300px 1fr;gap:72px;align-items:center;max-width:1180px;margin:0 auto;padding:110px 40px}
@@ -281,7 +278,6 @@
    .goal-photo{height:420px;border-radius:200px 200px 28px 28px}
    .offer-card{padding:30px 22px}
    .offer-photo{min-height:540px}
-   .starter{padding:28px 22px}
    .founder-grid{grid-template-columns:1fr;gap:32px;padding:64px 20px}
    .founder-photo{width:240px;height:300px;margin:0 auto;border-radius:120px 120px 24px 24px}
    .founder-copy{padding:0}
@@ -491,10 +487,6 @@
         </div>
       </figure>
     </div>
-    <div class="starter" data-starter data-hide-when-free>
-      <div><h3>Want to start smaller?</h3><p>The IOL ClarityIQ Starter: one guided conversation, the guides, a questionnaire and your summary, with the option to upgrade during your session.</p></div>
-      <a href="#" class="btn btn-soft" data-checkout-tier="starter">Try the Starter<span class="price-sep" hidden> &mdash; <span class="live-price" data-tier="starter"></span></span></a>
-    </div>
   </div>
 </section>
 
@@ -596,7 +588,7 @@
 </footer>
 
 <script>
-// Stripe Checkout — buttons tagged data-checkout-tier="session"|"starter"
+// Stripe Checkout — buttons tagged data-checkout-tier="session"
 // Test-only API base override: a local test harness may set
 // window.CIQ_TEST_API_BASE to a localhost URL before the page loads. Nothing
 // on the live site sets it, and any non-localhost value is ignored.
@@ -835,10 +827,12 @@ document.addEventListener('click', function (e) {
 // free-phase-bundle: the static HTML shows NO price ("Price shown at
 // checkout"), so a failed lookup can never show a wrong one. On success:
 //  - free rung: html.ciq-free shows "~~$49~~ Free during launch" + "Earn your pass by answering a 2-minute survey",
-//    buttons read "Get your free launch pass", Starter/Upgrade are hidden and
+//    buttons read "Get your free launch pass" and
 //    the session button opens the before-session survey first.
 //  - paid rungs: the exact charged price (display strings from the Worker,
-//    e.g. "$49.80"), with the base price struck through when discounted.
+//    e.g. "$49"), with the base price struck through when discounted. Buttons go
+//    straight to Stripe; the before-session questions come after payment, in
+//    the app. The Session is the only thing on sale.
 let CIQ_FREE = false;
 function ciqFmt(dollars) {
   return '$' + (Math.round(dollars * 100) % 100 === 0 ? String(Math.round(dollars)) : dollars.toFixed(2));
@@ -891,12 +885,6 @@ async function ciqStartCheckout(btn, tier, surveyId) {
       btn.innerHTML = originalHtml; btn.style.pointerEvents = '';
       CIQ_FREE = true; document.documentElement.classList.add('ciq-free');
       ciqOpenSurvey(btn);
-      return;
-    }
-    if (data && data.error === 'starter_unavailable') {
-      btn.innerHTML = originalHtml; btn.style.pointerEvents = '';
-      alert('The Starter is paused while the full session is free during launch.');
-      CIQ_FREE = true; document.documentElement.classList.add('ciq-free');
       return;
     }
     if (!res.ok || !data.url) throw new Error(data.error || 'Checkout could not be started');
