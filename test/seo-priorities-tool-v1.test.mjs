@@ -102,8 +102,19 @@ test('guides: each of the 4 embeds the shared tool once, with its CSS and JS', (
   }
 });
 
-test('guides: other pages are untouched by the tool', () => {
-  const others = readdirSync(root).filter((f) => f.endsWith('.html') && !GUIDES.includes(f.replace('.html', '')));
+// Wave 2 (seo-all-guides-tool-and-chart-v1) rolled the tool onto the other 6 guides,
+// so only non-guide pages must stay free of it.
+const WAVE2 = [
+  'which-lens-for-cataract-surgery',
+  'questions-to-ask-cataract-surgeon',
+  'monovision-cataract-surgery',
+  'cataract-surgery-after-lasik',
+  'light-adjustable-lens-cataract-surgery',
+  'second-eye-cataract-surgery',
+];
+
+test('guides: non-guide pages are untouched by the tool', () => {
+  const others = readdirSync(root).filter((f) => f.endsWith('.html') && !GUIDES.includes(f.replace('.html', '')) && !WAVE2.includes(f.replace('.html', '')));
   for (const f of others) assert.equal(read(f).includes('vision-priorities'), false, f);
 });
 
