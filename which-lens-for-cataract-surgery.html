@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cataract Lens Options: How to Choose | ClarityIQ</title>
-<meta name="description" content="Start with your goals, then see what monofocal, EDOF and full-range cataract lenses offer, plus risks, your eye health, and questions for your surgeon.">
+<title>Cataract Lens Comparison Chart: Monofocal, EDOF &amp; Multifocal</title>
+<meta name="description" content="Compare monofocal, EDOF and multifocal cataract lenses side by side: focus range, glasses, night halos and typical cost. Education only, not a recommendation.">
 <link rel="canonical" href="https://clarityiq.ai/which-lens-for-cataract-surgery">
-<meta property="og:title" content="Cataract Lens Options: How to Choose | ClarityIQ">
-<meta property="og:description" content="Start with your goals, then see what monofocal, EDOF and full-range cataract lenses offer, plus risks, your eye health, and questions for your surgeon.">
+<meta property="og:title" content="Cataract Lens Comparison Chart: Monofocal, EDOF &amp; Multifocal">
+<meta property="og:description" content="Compare monofocal, EDOF and multifocal cataract lenses side by side: focus range, glasses, night halos and typical cost. Education only, not a recommendation.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://clarityiq.ai/which-lens-for-cataract-surgery">
 <meta property="og:image" content="https://clarityiq.ai/which-lens-og.png">
@@ -15,8 +15,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ClarityIQ — Cataract lens options: a plain-language guide">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Cataract Lens Options: How to Choose | ClarityIQ">
-<meta name="twitter:description" content="Start with your goals, then see what monofocal, EDOF and full-range cataract lenses offer, plus risks, your eye health, and questions for your surgeon.">
+<meta name="twitter:title" content="Cataract Lens Comparison Chart: Monofocal, EDOF &amp; Multifocal">
+<meta name="twitter:description" content="Compare monofocal, EDOF and multifocal cataract lenses side by side: focus range, glasses, night halos and typical cost. Education only, not a recommendation.">
 <meta name="twitter:image" content="https://clarityiq.ai/which-lens-og.png">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -257,8 +257,31 @@
   }
   .ciq-share-menu [data-share-action]:hover,
   .ciq-share-menu [data-share-action]:focus-visible { background: var(--surface); }
+  .compare-wrap { overflow-x: auto; margin: 8px 0 12px; border: 1px solid var(--rule); border-radius: 10px; }
+  table.compare { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 15.5px; line-height: 1.5; }
+  table.compare th, table.compare td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--rule); }
+  table.compare thead th { background: var(--green-lt); font-family: var(--sans); font-weight: 600; color: var(--ink); }
+  table.compare tbody th { font-weight: 600; color: var(--ink); background: var(--surface); width: 22%; }
+  table.compare tr:last-child th, table.compare tr:last-child td { border-bottom: none; }
+  .table-note { font-size: 14.5px; color: #5f5d56; }
+  @media (max-width: 600px) {
+    .compare-wrap { overflow: visible; border: none; }
+    table.compare { min-width: 0; font-size: 16px; }
+    table.compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    table.compare tr { display: block; border: 1px solid var(--rule); border-radius: 10px; margin-bottom: 14px; overflow: hidden; }
+    table.compare tbody th, table.compare td { display: block; width: auto; border-bottom: 1px solid var(--rule); }
+    table.compare tbody th { background: var(--green-lt); }
+    table.compare td::before { content: attr(data-label); display: block; font-weight: 600; color: var(--ink); font-size: 14px; }
+    table.compare caption { display: block; padding: 4px 0 0 !important; }
+  }
+  .chart-addons { margin: 18px 0 10px; }
+  .chart-addons h3 { font-size: 18px; margin: 0 0 8px; }
+  .chart-addons ul { margin: 0; padding-left: 20px; }
+  .chart-addons li { margin-bottom: 6px; }
+  .chart-disclaimer { font-size: 15px; color: var(--ink-2, #3d463f); margin: 10px 0 28px; }
 </style>
 <link rel="stylesheet" href="/css/site-a.css">
+<link rel="stylesheet" href="/css/vision-priorities.css">
 </head>
 <body class="ciq-a">
 
@@ -294,6 +317,7 @@
 </ul>
 </div>
 <nav class="jump" aria-label="On this page">
+  <a href="#comparison-chart">Comparison chart</a>
   <a href="#goals">Goals</a>
   <a href="#benefits">Benefits</a>
   <a href="#addons">Add-ons and setups</a>
@@ -303,8 +327,40 @@
   <a href="#risks">Risks</a>
   <a href="#recovery">Recovery</a>
   <a href="#consult">Questions</a>
+  <a href="#vision-priorities">Vision priorities tool</a>
   <a href="#faq-title">FAQ</a>
 </nav>
+
+<h2 id="comparison-chart">Cataract lens comparison chart</h2>
+<p>The three lens categories side by side. Each row uses the same question for every category. This is not a ranking.</p>
+
+<div class="compare-wrap" role="region" aria-labelledby="chart-caption" tabindex="0">
+<table class="compare lens-chart">
+  <caption id="chart-caption" class="table-note" style="caption-side: bottom; text-align: left; padding: 10px 14px;">General patterns, not a promise for any one eye. Results vary by eye and by surgeon. Sources are listed at the end of the page.</caption>
+  <thead>
+    <tr><th scope="col"></th><th scope="col">Monofocal</th><th scope="col">EDOF (extended range)</th><th scope="col">Multifocal (full range)</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Focus range</th><td data-label="Monofocal">One distance of your choice: far, arm's length, or near</td><td data-label="EDOF">Far through arm's length</td><td data-label="Multifocal">Far, arm's length, and near</td></tr>
+    <tr><th scope="row">Glasses afterward</th><td data-label="Monofocal">You'll need glasses for the distances it isn't set for.</td><td data-label="EDOF">Many people see a computer or dashboard without glasses. Readers are common for small print.</td><td data-label="Multifocal">Many people do most of the day without glasses. Some keep readers for small print or dim light.</td></tr>
+    <tr><th scope="row">Halos and glare at night</th><td data-label="Monofocal">Possible, as with any lens</td><td data-label="EDOF">Possible. Small studies have not shown whether they differ from trifocals.</td><td data-label="Multifocal">More common than with monofocals in studies that assigned lenses by chance</td></tr>
+    <tr><th scope="row">Typical cost</th><td data-label="Monofocal">A standard monofocal is usually covered by Medicare and most insurance.</td><td data-label="EDOF">Typically an added out-of-pocket fee.</td><td data-label="Multifocal">Typically an added out-of-pocket fee.</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="table-note">Coverage depends on your plan and where you have surgery. Ask the surgeon's office what your plan covers and what any added fee includes.</p>
+
+<div class="chart-addons">
+<h3>Add-ons and setups that can go with a lens type</h3>
+<ul>
+  <li><strong>Toric (for regular astigmatism):</strong> designed to correct regular astigmatism inside the eye. It can be added to all three categories. <a href="#addons">More on add-ons</a>.</li>
+  <li><strong>Monovision / mini-monovision:</strong> a setup, usually with monofocal lenses, where one eye is set for far and the other for near or arm's length. <a href="/monovision-cataract-surgery">Monovision guide</a>.</li>
+  <li><strong>Light-adjustable lens:</strong> a monofocal technique whose power can be fine-tuned with UV light after surgery. <a href="/light-adjustable-lens-cataract-surgery">Light-adjustable lens guide</a>.</li>
+</ul>
+<p>Some references also describe <strong>accommodating lenses</strong>, which are designed to change focus with the eye's own focusing muscle. Ask your surgeon if that type comes up. See the note under <a href="#benefits">Benefits</a>.</p>
+</div>
+<p class="chart-disclaimer">Education only. This chart does not recommend a lens. You and your surgeon decide together.</p>
+
 
 <h2 id="goals">Start with your goals</h2>
 <p>Before you look at lens types, it helps to sit with two questions. Your answers, plus the health of your eyes, shape most of the conversation with your surgeon.</p>
@@ -362,6 +418,10 @@
   <p class="seo-cta-privacy">We'll only use your email to send the guides. <a href="/privacy.html">Privacy Policy</a>.</p>
   <p class="seo-cta-alt"><a href="/#offer" data-seo-cta="seo_session_inline">Prefer to talk it through? Try the ClarityIQ conversation</a></p>
 </aside>
+
+<div class="vp-tool-slot" id="vision-priorities" data-vision-priorities>
+  <noscript><p class="note">The 30-second "Explore your vision priorities" tool needs JavaScript. Without it, the trade-offs for each lens category are explained on this page and in <a href="/monofocal-vs-multifocal-vs-edof-lens">Monofocal vs multifocal vs EDOF lenses</a>.</p></noscript>
+</div>
 
 <h2 id="benefits">Benefits</h2>
 <p>Cataract lenses fall into three categories. Each is designed for different goals. No category is better than the others in every situation. The right fit depends on your goals and your exam. The same format is used for each category below. Add-ons and setups are in the next section, and risks that can apply with any lens are covered later on this page.</p>
@@ -965,6 +1025,7 @@ document.addEventListener('keydown', function (e) {
   <a href="/#offer" class="btn btn-primary" data-seo-cta="seo_session_sticky">Try the conversation</a>
 </div>
 <script src="/js/guide-cta.js" defer></script>
+<script src="/js/vision-priorities.js" defer></script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ce9fb7e2cbb04cedb4ca2fd92e56cb09"}'></script>
 </body>
 </html>
