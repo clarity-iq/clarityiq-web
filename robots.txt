@@ -49,4 +49,14 @@ Disallow: /terms.html
 Disallow: /privacy.html
 Disallow: /guides/
 
+User-agent: Claude-SearchBot
+Disallow: /terms.html
+Disallow: /privacy.html
+Disallow: /guides/
+
+User-agent: Google-Extended
+Disallow: /terms.html
+Disallow: /privacy.html
+Disallow: /guides/
+
 Sitemap: https://clarityiq.ai/sitemap.xml
