@@ -190,3 +190,6 @@ body.ciq-a{margin:0}
   .ciq-a .guides-form .btn-primary{width:100%}
   .ciq-a .cta.seo-cta-end h2{font-size:28px}
 }
+/* tm-copyright-notices-v1: small trademark mark beside the header logo */
+.ciq-a header.nav .logo-tm{align-self:flex-start;margin:3px 0 0 2px;font-family:var(--sans);font-size:11px;font-weight:600;line-height:1;letter-spacing:0;color:var(--forest);opacity:.85}
+@media (max-width:900px){.ciq-a header.nav .logo-tm{margin:2px 0 0 2px;font-size:10px}}
