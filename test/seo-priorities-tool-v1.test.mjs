@@ -120,7 +120,7 @@ test('guides: non-guide pages are untouched by the tool', () => {
 
 test('guides: titles and descriptions were sharpened', () => {
   const want = {
-    'toric-lens-astigmatism-cataract-surgery': 'Do I Need a Toric Lens?',
+    'toric-lens-astigmatism-cataract-surgery': 'Toric Lenses for Cataract Surgery',
     'distance-or-near-vision-cataract-surgery': 'Distance or Near Vision After Cataract Surgery?',
     'halos-after-cataract-surgery': 'Headlight Glare',
     'monofocal-vs-multifocal-vs-edof-lens': 'EDOF vs Multifocal vs Monofocal',
