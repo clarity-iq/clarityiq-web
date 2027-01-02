@@ -80,9 +80,9 @@ test('tool: no patient wording, no lens recommendation, no outcome stats, in log
 
 test('tool: result CTA uses the existing session link and tracking attribute', () => {
   const src = read('js/vision-priorities.js');
-  assert.match(src, /btn\.href = '\/#offer'/);
+  assert.match(src, /btn\.href = '\/\?start=1'/);
   assert.match(src, /'data-seo-cta', 'seo_priorities_tool'/);
-  assert.match(src, /'Begin your session'/);
+  assert.match(src, /'Start free session'/);
   assert.match(src, /ciqEvent\('cta_click'/);
   // no network calls of its own
   assert.equal(/fetch\(|XMLHttpRequest|sendBeacon|localStorage/.test(src), false);
@@ -163,8 +163,8 @@ test('guides: new copy has no patient wording, no recommendation, no outcome sta
   }
 });
 
-test('guides: header session button left alone so the paid-switch draft merges cleanly', () => {
+test('guides: header session button opens the free-session survey', () => {
   for (const g of GUIDES) {
-    assert.match(read(g + '.html'), /<a href="\/#offer" class="btn btn-secondary" data-seo-cta="seo_session">Get launch pass<\/a>/, g);
+    assert.match(read(g + '.html'), /<a href="\/\?start=1" data-start-link class="btn btn-secondary" data-seo-cta="seo_session">Start free<\/a>/, g);
   }
 });

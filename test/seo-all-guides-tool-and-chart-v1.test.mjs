@@ -103,7 +103,7 @@ test('lens guide: title and descriptions signal the comparison chart', () => {
 
 test('header session button left alone on all 10 guides (paid-switch draft merges cleanly)', () => {
   for (const g of ALL) {
-    assert.match(read(g + '.html'), /<a href="\/#offer" class="btn btn-secondary" data-seo-cta="seo_session">Get launch pass<\/a>/, g);
+    assert.match(read(g + '.html'), /<a href="\/\?start=1" data-start-link class="btn btn-secondary" data-seo-cta="seo_session">Start free<\/a>/, g);
   }
 });
 
