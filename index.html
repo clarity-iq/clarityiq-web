@@ -628,7 +628,7 @@
     </div>
     <div class="foot-base">
       <p class="foot-disc">Education only, not a substitute for your eye surgeon&rsquo;s advice.</p>
-      <p class="foot-copy">&copy; <span class="ciq-year">2027</span> DLP Ventures, LLC. ClarityIQ&trade; is a trademark of DLP Ventures, LLC. All rights reserved.<script>try{document.querySelectorAll('.ciq-year').forEach(function(e){e.textContent=String(new Date().getFullYear());});}catch(x){}</script></p>
+      <p class="foot-copy">&copy; 2026 DLP Ventures, LLC. ClarityIQ&trade; is a trademark of DLP Ventures, LLC. All rights reserved.</p>
       <p class="foot-updated">Page last updated November 18, 2026</p>
     </div>
   </div>
@@ -879,7 +879,6 @@ document.addEventListener('click', function (e) {
 //  - paid rungs: the exact charged price (display strings from the Worker,
 //    e.g. "$49.80"), with the base price struck through when discounted.
 let CIQ_FREE = false;
-let CIQ_FREE_DIRECT = false;
 function ciqFmt(dollars) {
   return '$' + (Math.round(dollars * 100) % 100 === 0 ? String(Math.round(dollars)) : dollars.toFixed(2));
 }
@@ -887,7 +886,6 @@ function ciqApplyPrice(data) {
   const disp = data.display || {};
   const free = data.free === true;
   CIQ_FREE = free;
-  CIQ_FREE_DIRECT = free && data.free_direct === true;
   document.documentElement.classList.toggle('ciq-free', free);
   // launch-price-49 (Dec 11): in free mode keep the fixed struck-through "$49"
   // written in the HTML instead of the Worker's base price ($249). Paid mode
@@ -913,36 +911,6 @@ const CIQ_PRICE_READY = fetch(PROXY_URL + '/get-rung-price')
   .then(res => res.ok ? res.json() : Promise.reject())
   .then(data => { if (data && (data.display || data.current_cents)) ciqApplyPrice(data); })
   .catch(() => {});
-
-async function ciqStartFreeSession(btn, surveyId) {
-  const originalHtml = btn.innerHTML;
-  btn.textContent = 'Opening your session\u2026';
-  btn.style.pointerEvents = 'none';
-  try {
-    const res = await fetch(PROXY_URL + '/create-free-session', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-ClarityIQ-Key': CLIENT_KEY },
-      body: JSON.stringify({ survey_id: surveyId, src: CIQ_SRC }),
-    });
-    const data = await res.json().catch(() => ({}));
-    if (data && (data.error === 'checkout_required' || data.error === 'paid_mode_active')) {
-      btn.innerHTML = originalHtml; btn.style.pointerEvents = '';
-      CIQ_FREE_DIRECT = false;
-      await ciqStartCheckout(btn, 'session', surveyId);
-      return;
-    }
-    if (res.status === 429) {
-      throw new Error(data.message || 'Too many tries from this connection. Please try again later.');
-    }
-    if (!res.ok || !data.url) throw new Error(data.error || 'Could not start your session');
-    window.location.href = data.url;
-  } catch (err) {
-    btn.innerHTML = originalHtml;
-    btn.style.pointerEvents = '';
-    alert(err.message || "Sorry, we couldn't open your session just now. Please try again in a moment.");
-    console.error('Free session start error:', err);
-  }
-}
 
 async function ciqStartCheckout(btn, tier, surveyId) {
   const originalHtml = btn.innerHTML;
@@ -1048,11 +1016,7 @@ svForm.addEventListener('submit', async e => {
     if (!res.ok || !data.survey_id) throw new Error('Sorry, that didn\'t go through. Please try again in a moment.');
     try { sessionStorage.setItem('ciq_sv', data.survey_id); } catch (x) {}
     ciqCloseSurvey();
-    if (CIQ_FREE_DIRECT) {
-      await ciqStartFreeSession(svTrigger || submit, data.survey_id);
-    } else {
-      await ciqStartCheckout(svTrigger || submit, 'session', data.survey_id);
-    }
+    await ciqStartCheckout(svTrigger || submit, 'session', data.survey_id);
   } catch (err) {
     svError.textContent = err.message;
   } finally {
