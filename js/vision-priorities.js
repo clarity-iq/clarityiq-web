@@ -300,8 +300,8 @@
       card.appendChild(el('p', 'vp-disclaimer', r.disclaimer));
 
       var cta = el('p', 'vp-cta');
-      var btn = el('a', 'btn btn-primary', 'Begin your session');
-      btn.href = '/#offer';
+      var btn = el('a', 'btn btn-primary', 'Start free session');
+      btn.href = '/?start=1';
       btn.setAttribute('data-seo-cta', 'seo_priorities_tool');
       cta.appendChild(btn);
       card.appendChild(cta);

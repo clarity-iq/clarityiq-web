@@ -125,7 +125,7 @@
         if (thanks) {
           thanks.hidden = false;
           if (answer === 'no') {
-            thanks.innerHTML = 'Thanks — that helps. You can get the free guides above, or <a href="/#offer">try the ClarityIQ conversation</a>.';
+            thanks.innerHTML = 'Thanks — that helps. You can get the free guides above, or <a href="/?start=1" data-start-link>Start free session</a>.';
           }
         }
       });
